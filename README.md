@@ -34,4 +34,4 @@ Requiere conexión a internet: las tipografías vienen de Google Fonts y React/B
 
 Arriba a la derecha de la ilustración hay dos botones (1 y 2) que alternan entre
 `assets/ciudad-congreso-obelisco.jpg` y `assets/ciudad-congreso-obelisco-futuro.jpg`.
-Para dejar una sola opción, borrá el bloque `role="group"` en `index.html`.
+Funciona solo con HTML y CSS (radios + `:has()`), sin JavaScript. Para dejar una sola opción, borrá el `<fieldset>` y la `<img>` que no uses en `index.html`.

@@ -18,6 +18,13 @@ a{color:inherit;text-decoration:none}
 a:hover{color:#FF7A00}
 ::selection{background:#FF7A00;color:#FAEFE4}
 html,body,*{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2713%27%20height%3D%2721%27%20viewBox%3D%270%200%2013%2021%27%20shape-rendering%3D%27crispEdges%27%3E%3Cpath%20d%3D%27M0.5%200.5%20V16.5%20L4.5%2012.5%20L7.5%2019.5%20L9.5%2018.5%20L6.5%2011.5%20H11.5%20Z%27%20fill%3D%27white%27%20stroke%3D%27black%27%20stroke-width%3D%271%27%2F%3E%3C%2Fsvg%3E") 1 1, default !important}
+.pb-city-img-2{display:none!important}
+.pb-city:has(#pb-city-2:checked) .pb-city-img-1{display:none!important}
+.pb-city:has(#pb-city-2:checked) .pb-city-img-2{display:block!important}
+.pb-city-opt-1{border-color:#FF7A00!important}
+.pb-city:has(#pb-city-2:checked) .pb-city-opt-1{border-color:#141414!important}
+.pb-city:has(#pb-city-2:checked) .pb-city-opt-2{border-color:#FF7A00!important}
+.pb-city-opt:has(input:focus-visible){outline:2px solid #FF7A00;outline-offset:2px}
 </style>
 </helmet>
 <div style="font-family:'Geist',system-ui,sans-serif;background:#FAEFE4;color:#141414;overflow-x:hidden">
@@ -185,12 +192,20 @@ html,body,*{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.
   </article>
 </section>
 
-<div style="position:relative;margin-top:clamp(24px,4vw,64px)">
-  <div role="group" aria-label="Opciones de ilustración" style="position:absolute;top:12px;right:clamp(20px,4vw,56px);z-index:2;display:flex;align-items:center;gap:8px">
-    <button type="button" data-city-opt="1" onClick="{{ pickCity }}" aria-pressed="true" aria-label="Opción 1: ilustración actual" title="Opción 1" style="width:44px;height:44px;padding:0;margin:0;border:2px solid #FF7A00;border-radius:0;background:#FAEFE4 url('assets/ciudad-congreso-obelisco.jpg') 50% 60%/auto 100% no-repeat;cursor:pointer;position:relative"><span style="position:absolute;left:2px;bottom:2px;background:#141414;color:#FAEFE4;font-family:'Geist Mono',monospace;font-size:10px;line-height:1;padding:2px 3px">1</span></button>
-    <button type="button" data-city-opt="2" onClick="{{ pickCity }}" aria-pressed="false" aria-label="Opción 2: ilustración futurista" title="Opción 2" style="width:44px;height:44px;padding:0;margin:0;border:2px solid #141414;border-radius:0;background:#FAEFE4 url('assets/ciudad-congreso-obelisco-futuro.jpg') 50% 60%/auto 100% no-repeat;cursor:pointer;position:relative"><span style="position:absolute;left:2px;bottom:2px;background:#141414;color:#FAEFE4;font-family:'Geist Mono',monospace;font-size:10px;line-height:1;padding:2px 3px">2</span></button>
-  </div>
-  <img id="pb-city-img" src="assets/ciudad-congreso-obelisco.jpg" alt="Ilustración estilo serigrafía de Buenos Aires: avenida desde el Congreso hasta el Obelisco, con árboles, autos y peatones sobre la senda peatonal" style="display:block;width:100%;height:auto;min-height:200px;object-fit:cover;object-position:50% 100%">
+<div class="pb-city" style="position:relative;margin-top:clamp(24px,4vw,64px)">
+  <fieldset style="position:absolute;top:12px;right:clamp(20px,4vw,56px);z-index:2;display:flex;gap:8px;margin:0;padding:0;border:0;min-width:0">
+    <legend style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">Opciones de ilustración</legend>
+    <label class="pb-city-opt pb-city-opt-1" title="Opción 1" style="display:block;position:relative;width:44px;height:44px;border:2px solid #141414;background:#FAEFE4 url('assets/ciudad-congreso-obelisco.jpg') 50% 60%/auto 100% no-repeat;cursor:pointer">
+      <input type="radio" name="pb-city" id="pb-city-1" value="1" aria-label="Opción 1: ilustración actual" style="position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer">
+      <span aria-hidden="true" style="position:absolute;left:2px;bottom:2px;background:#141414;color:#FAEFE4;font-family:'Geist Mono',monospace;font-size:10px;line-height:1;padding:2px 3px;pointer-events:none">1</span>
+    </label>
+    <label class="pb-city-opt pb-city-opt-2" title="Opción 2" style="display:block;position:relative;width:44px;height:44px;border:2px solid #141414;background:#FAEFE4 url('assets/ciudad-congreso-obelisco-futuro.jpg') 50% 60%/auto 100% no-repeat;cursor:pointer">
+      <input type="radio" name="pb-city" id="pb-city-2" value="2" aria-label="Opción 2: ilustración futurista" style="position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer">
+      <span aria-hidden="true" style="position:absolute;left:2px;bottom:2px;background:#141414;color:#FAEFE4;font-family:'Geist Mono',monospace;font-size:10px;line-height:1;padding:2px 3px;pointer-events:none">2</span>
+    </label>
+  </fieldset>
+  <img class="pb-city-img pb-city-img-1" src="assets/ciudad-congreso-obelisco.jpg" alt="Ilustración estilo serigrafía de Buenos Aires: avenida desde el Congreso hasta el Obelisco, con árboles, autos y peatones sobre la senda peatonal" style="display:block;width:100%;height:auto;min-height:200px;object-fit:cover;object-position:50% 100%">
+  <img class="pb-city-img pb-city-img-2" src="assets/ciudad-congreso-obelisco-futuro.jpg" alt="Ilustración de una Buenos Aires futurista: del Congreso al Obelisco, con pasarela elevada, arquitectura de vidrio, luces naranjas y autos eléctricos" style="display:block;width:100%;height:auto;min-height:200px;object-fit:cover;object-position:50% 100%">
   <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:14%;background:linear-gradient(to bottom,rgba(0,0,0,0) 0%,rgba(0,0,0,.6) 55%,#000000 100%);pointer-events:none"></div>
 </div>
 <div data-screen-label="Bienvenidos" style="background:#000000;margin-top:-1px;color:#FAEFE4;padding-bottom:clamp(24px,4vw,56px)">
@@ -439,20 +454,6 @@ class Component extends DCLogic {
   }
   renderVals() {
     return {
-      pickCity: e => {
-        const n = e.currentTarget.getAttribute('data-city-opt');
-        const img = document.getElementById('pb-city-img');
-        const opts = {
-          '1': ['assets/ciudad-congreso-obelisco.jpg', 'Ilustración estilo serigrafía de Buenos Aires: avenida desde el Congreso hasta el Obelisco, con árboles, autos y peatones sobre la senda peatonal'],
-          '2': ['assets/ciudad-congreso-obelisco-futuro.jpg', 'Ilustración de una Buenos Aires futurista: del Congreso al Obelisco, con pasarela elevada, arquitectura de vidrio, luces naranjas y autos eléctricos'],
-        };
-        if (img && opts[n]) { img.src = opts[n][0]; img.alt = opts[n][1]; }
-        document.querySelectorAll('[data-city-opt]').forEach(b => {
-          const on = b.getAttribute('data-city-opt') === n;
-          b.setAttribute('aria-pressed', String(on));
-          b.style.borderColor = on ? '#FF7A00' : '#141414';
-        });
-      },
       stopLink: e => { e.stopPropagation(); if (e.currentTarget.getAttribute('href') === '#') e.preventDefault(); },
       toggleAbout: () => {
         const box = document.getElementById('pb-about'), btn = document.getElementById('pb-about-btn'), ic = document.getElementById('pb-about-icon');
